@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXURA ESTATE — About Us</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="shortcut icon" href="logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a87c;
+            --gold-light: #e8d5b5;
+            --gold-dark: #a8895e;
+            --charcoal: #1e1e1e;
+            --slate: #2c2c2c;
+            --cream: #faf7f2;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-muted: #6b6b6b;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+            --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ── Typography ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+        .section-title span {
+            color: var(--gold);
+        }
+        .section-sub {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            background: transparent;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(201, 168, 124, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(201, 168, 124, 0.45);
+        }
+        .btn-outline {
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+            color: var(--white);
+            backdrop-filter: blur(4px);
+        }
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--charcoal);
+            border-color: var(--white);
+        }
+
+        /* ── Header ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 2px 32px rgba(0, 0, 0, 0.06);
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--gold);
+            padding: 10px 26px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 600;
+        }
+        .nav-cta:hover {
+            background: var(--gold-dark) !important;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        /* ── About Hero ── */
+        .about-hero {
+            padding: 160px 0 80px;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(201, 168, 124, 0.08) 0%, transparent 60%);
+        }
+        .about-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ── Big Logo ── */
+        .big-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .big-logo img {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            /* Removed filter: brightness(0) invert(1) to show original colors */
+            filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3));
+            transition: var(--transition);
+        }
+        .big-logo img:hover {
+            transform: scale(1.03);
+            filter: drop-shadow(0 8px 30px rgba(201, 168, 124, 0.2));
+        }
+
+        .about-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4.2rem);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .about-hero h1 span {
+            color: var(--gold);
+        }
+        .about-hero p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* ── About Content ── */
+        .about-content {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            margin-bottom: 16px;
+        }
+        .about-text h2 span {
+            color: var(--gold);
+        }
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 16px;
+        }
+        .about-text p:last-of-type {
+            margin-bottom: 24px;
+        }
+
+        .about-image {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            min-height: 320px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #e8e0d4 0%, #d4cdc0 100%);
+            position: relative;
+        }
+        .about-image .placeholder-icon {
+            font-size: 6rem;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+        .about-image .overlay-text {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.3);
+            padding: 8px 20px;
+            border-radius: 50px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* ── Stats ── */
+        .stats-section {
+            padding: 60px 0 80px;
+            background: var(--white);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            line-height: 1;
+        }
+        .stat-item h3 span {
+            color: var(--gold);
+        }
+        .stat-item p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+
+        /* ── Values ── */
+        .values-section {
+            padding: 80px 0;
+            background: var(--cream);
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 56px;
+        }
+        .values-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+        }
+        .values-header h2 span {
+            color: var(--gold);
+        }
+        .values-header p {
+            color: var(--text-muted);
+            max-width: 520px;
+            margin: 8px auto 0;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+        }
+
+        .value-card {
+            background: var(--white);
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        .value-card:hover {
+            border-color: var(--gold-light);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-4px);
+        }
+        .value-card .icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(201, 168, 124, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 1.6rem;
+            color: var(--gold);
+            transition: var(--transition);
+        }
+        .value-card:hover .icon {
+            background: var(--gold);
+            color: var(--white);
+        }
+        .value-card h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+        .value-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        /* ── Team CTA ── */
+        .team-cta {
+            padding: 80px 0 100px;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .team-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 30% 50%, rgba(201, 168, 124, 0.06) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(201, 168, 124, 0.04) 0%, transparent 50%);
+        }
+        .team-cta .container {
+            position: relative;
+            z-index: 1;
+        }
+        .team-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 3vw, 2.8rem);
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+        .team-cta h2 span {
+            color: var(--gold);
+        }
+        .team-cta p {
+            color: rgba(255, 255, 255, 0.6);
+            max-width: 540px;
+            margin: 0 auto 32px;
+            font-size: 1.05rem;
+        }
+        .team-cta .btn-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        /* ── Floating WhatsApp ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+            color: #fff;
+        }
+        .whatsapp-float .tooltip {
+            position: absolute;
+            right: 72px;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+        }
+        .whatsapp-float .tooltip::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 6px solid var(--charcoal);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #141414;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 40px 0 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        footer .brand .logo img {
+            height: 36px;
+        }
+        footer .bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.25);
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-image {
+                min-height: 240px;
+                order: -1;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 24px;
+            }
+            .stat-item h3 {
+                font-size: 2.4rem;
+            }
+            .big-logo img {
+                max-width: 220px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                box-shadow: var(--shadow-lg);
+                transition: var(--transition);
+                align-items: flex-start;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .hamburger.open span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .hamburger.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.open span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .about-hero {
+                padding: 130px 0 50px;
+            }
+            .big-logo img {
+                max-width: 180px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            .stat-item h3 {
+                font-size: 2rem;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .whatsapp-float {
+                width: 52px;
+                height: 52px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float .tooltip {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+            .stat-item h3 {
+                font-size: 1.6rem;
+            }
+            .big-logo img {
+                max-width: 150px;
+            }
+        }
+
+        /* ── Reveal Animations ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Luxura Estate" />
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#properties">Properties</a></li>
+                <li><a href="index.html#features">Why Us</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ─── FLOATING WHATSAPP ─── -->
+    <a href="https://wa.me/23054227050?text=Hello%20Luxura%20Estate%2C%20I%20have%20a%20question" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip">Chat with us</span>
+    </a>
+
+    <!-- ─── ABOUT HERO ─── -->
+    <section class="about-hero">
+        <div class="container">
+            <!-- Big Logo - now with original colors and drop shadow -->
+            <div class="big-logo">
+                <img src="logo.png" alt="Luxura Estate — Premium Real Estate Mauritius" />
+            </div>
+            <h1>About <span>Luxura</span></h1>
+            <p>We are a premium real estate company dedicated to helping you find your dream home in Mauritius. With years of expertise and a passion for excellence, we turn property dreams into reality.</p>
+        </div>
+    </section>
+
+    <!-- ─── ABOUT CONTENT ─── -->
+    <section class="about-content">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h2>Our <span>Story</span></h2>
+                    <p>
+                        Founded in 2026, Luxura Estate was born from a vision to redefine luxury real estate in Mauritius. 
+                        We believe that finding the perfect home should be an inspiring journey — not a transaction.
+                    </p>
+                    <p>
+                        From beachfront villas in Grand Baie to elevated estates in Bel Ombre, we curate a portfolio of 
+                        exceptional properties that embody elegance, comfort, and island living at its finest.
+                    </p>
+                    <p>
+                        Our team of dedicated professionals brings together local expertise, global standards, and a 
+                        genuine commitment to our clients' happiness. We don't just sell properties — we build lasting 
+                        relationships and help you find a place to call home.
+                    </p>
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-handshake"></i> Get in Touch
+                    </a>
+                </div>
+                <div class="about-image reveal">
+                    <img src="logo.png" alt="">
+                    <span class="overlay-text"><i class="fas fa-crown" style="margin-right:8px;"></i>Luxura Estate</span>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item reveal">
+                    <h3>120<span>+</span></h3>
+                    <p>Luxury Properties</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>98<span>%</span></h3>
+                    <p>Client Satisfaction</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>12<span>+</span></h3>
+                    <p>Years of Expertise</p>
+                </div>
+                <div class="stat-item reveal">
+                    <h3>4<span>★</span></h3>
+                    <p>Average Rating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── VALUES ─── -->
+    <section class="values-section">
+        <div class="container">
+            <div class="values-header reveal">
+                <h2>Our <span>Values</span></h2>
+                <p>Guiding principles that shape everything we do at Luxura Estate.</p>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <div class="icon"><i class="fas fa-gem"></i></div>
+                    <h4>Excellence</h4>
+                    <p>We pursue the highest standards in everything we do — from property selection to client service.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon"><i class="fas fa-heart"></i></div>
+                    <h4>Integrity</h4>
+                    <p>Honesty and transparency are at the core of our relationships with clients and partners.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon"><i class="fas fa-users"></i></div>
+                    <h4>Client-Centric</h4>
+                    <p>We listen, understand, and deliver — your dream home is our mission.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="icon"><i class="fas fa-globe-americas"></i></div>
+                    <h4>Island Spirit</h4>
+                    <p>We celebrate the beauty and culture of Mauritius, bringing its essence into every property.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TEAM CTA ─── -->
+    <section class="team-cta">
+        <div class="container">
+            <div class="reveal">
+                <h2>Ready to Find Your <span>Dream Home</span>?</h2>
+                <p>Our team of expert advisors is here to guide you every step of the way. Let's start your journey today.</p>
+                <div class="btn-group">
+                    <a href="contact.html" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Contact Us
+                    </a>
+                    <a href="index.html#properties" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Explore Properties
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <div class="brand">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="Luxura Estate" style="height:36px;" />
+                </a>
+            </div>
+            <div style="font-size:0.9rem;">
+                &copy; 2026 Luxura Estate. All rights reserved.
+            </div>
+        </div>
+        <div class="container">
+            <div class="bottom">
+                Crafted with <i class="fas fa-heart" style="color:var(--gold);"></i> in Mauritius
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── JAVASCRIPT ─── -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ── Hamburger ──
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('open');
+                navLinks.classList.toggle('open');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('open');
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // ── Scroll reveal ──
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px 0px -60px 0px',
+                threshold: 0.1
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+        })();
+    </script>
+
+</body>
+</html>
