@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LUXURA ESTATE — All Properties</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/png" />
+    <link rel="shortcut icon" href="logo.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+    <style>
+        /* ── Reset & Base ── */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #c9a87c;
+            --gold-light: #e8d5b5;
+            --gold-dark: #a8895e;
+            --charcoal: #1e1e1e;
+            --slate: #2c2c2c;
+            --cream: #faf7f2;
+            --white: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-muted: #6b6b6b;
+            --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.12);
+            --transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --radius: 16px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ── Typography ── */
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.2rem, 4vw, 3.4rem);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+        .section-title span {
+            color: var(--gold);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            background: transparent;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: var(--gold);
+            color: var(--white);
+            box-shadow: 0 8px 24px rgba(201, 168, 124, 0.35);
+        }
+        .btn-primary:hover {
+            background: var(--gold-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(201, 168, 124, 0.45);
+        }
+        .btn-outline-dark {
+            border: 1.5px solid var(--gold);
+            color: var(--gold);
+        }
+        .btn-outline-dark:hover {
+            background: var(--gold);
+            color: var(--white);
+            border-color: var(--gold);
+        }
+
+        /* ── Header ── */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 18px 0;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 2px 32px rgba(0, 0, 0, 0.06);
+        }
+        header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: var(--transition);
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: var(--gold);
+            padding: 10px 26px;
+            border-radius: 50px;
+            color: var(--white) !important;
+            font-weight: 600;
+        }
+        .nav-cta:hover {
+            background: var(--gold-dark) !important;
+            transform: translateY(-1px);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+            background: none;
+            border: none;
+        }
+        .hamburger span {
+            display: block;
+            width: 28px;
+            height: 2px;
+            background: var(--charcoal);
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+
+        /* ── Page Hero ── */
+        .page-hero {
+            padding: 150px 0 50px;
+            background: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        .page-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(201, 168, 124, 0.06) 0%, transparent 60%);
+        }
+        .page-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+        .page-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.6rem, 5vw, 4rem);
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .page-hero h1 span {
+            color: var(--gold);
+        }
+        .page-hero p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        /* ── Filter Bar ── */
+        .filter-bar {
+            padding: 32px 0 40px;
+            background: var(--cream);
+            border-bottom: 1px solid #e8e3dc;
+        }
+        .filter-bar .container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .filter-bar .filter-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+        .filter-bar label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            margin-right: 4px;
+        }
+        .filter-bar select,
+        .filter-bar .filter-btn {
+            padding: 10px 18px;
+            border-radius: 50px;
+            border: 1.5px solid #d5cfc7;
+            background: var(--white);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: var(--transition);
+            outline: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+            min-width: 150px;
+        }
+        .filter-bar select:focus,
+        .filter-bar .filter-btn:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 168, 124, 0.2);
+        }
+
+        .filter-bar .filter-btn {
+            background: var(--gold);
+            color: var(--white);
+            border-color: var(--gold);
+            appearance: none;
+            padding-right: 18px;
+            background-image: none;
+        }
+        .filter-bar .filter-btn:hover {
+            background: var(--gold-dark);
+            border-color: var(--gold-dark);
+        }
+        .filter-bar .filter-btn.clear {
+            background: transparent;
+            color: var(--text-muted);
+            border-color: #d5cfc7;
+            background-image: none;
+            padding-right: 18px;
+        }
+        .filter-bar .filter-btn.clear:hover {
+            border-color: var(--text-muted);
+            background: #f0ede8;
+            color: var(--text-dark);
+        }
+
+        .filter-bar .results-count {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        .filter-bar .results-count span {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* ── Properties Grid ── */
+        .properties-section {
+            padding: 60px 0 100px;
+            background: var(--cream);
+        }
+
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        /* ── Full card clickable link ── */
+        .property-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .property-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .property-card-link:hover .property-card {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .property-card .image-wrap {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+            background: #eae5dc;
+        }
+        .property-card .image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        .property-card-link:hover .image-wrap img {
+            transform: scale(1.04);
+        }
+
+        .property-card .badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            background: var(--gold);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        .property-card .badge.sale {
+            background: var(--gold);
+        }
+        .property-card .badge.rent {
+            background: #6b8c7c;
+        }
+
+        .property-card .fav {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+        .property-card .fav:hover {
+            background: var(--white);
+            color: #d44c4c;
+            transform: scale(1.05);
+        }
+
+        .property-card .body {
+            padding: 24px 26px 26px;
+        }
+        .property-card .body .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            font-weight: 600;
+            color: var(--charcoal);
+        }
+        .property-card .body .price span {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            font-family: 'Inter', sans-serif;
+        }
+        .property-card .body .address {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin: 4px 0 14px;
+        }
+        .property-card .body .address i {
+            margin-right: 6px;
+            color: var(--gold);
+            width: 18px;
+        }
+
+        .property-card .body .meta {
+            display: flex;
+            gap: 20px;
+            padding-top: 16px;
+            border-top: 1px solid #f0ede8;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .property-card .body .meta i {
+            margin-right: 6px;
+            color: var(--gold);
+        }
+
+        .property-card .body .card-link-hint {
+            display: inline-block;
+            margin-top: 16px;
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        .property-card-link:hover .card-link-hint {
+            color: var(--gold-dark);
+        }
+        .property-card-link:hover .card-link-hint i {
+            transform: translateX(4px);
+        }
+        .property-card .body .card-link-hint i {
+            transition: var(--transition);
+        }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--gold-light);
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .empty-state p {
+            color: var(--text-muted);
+        }
+
+        /* ── Floating WhatsApp ── */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            background: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.35);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+            color: #fff;
+        }
+        .whatsapp-float .tooltip {
+            position: absolute;
+            right: 72px;
+            background: var(--charcoal);
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+        }
+        .whatsapp-float:hover .tooltip {
+            opacity: 1;
+        }
+        .whatsapp-float .tooltip::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 6px solid var(--charcoal);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: #141414;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 40px 0 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+        footer .brand .logo img {
+            height: 36px;
+        }
+        footer .bottom {
+            width: 100%;
+            text-align: center;
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.25);
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 20px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 992px) {
+            .filter-bar .container {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+            .filter-bar .filter-group {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .filter-bar select {
+                min-width: 130px;
+                flex: 1;
+            }
+            .property-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                box-shadow: var(--shadow-lg);
+                transition: var(--transition);
+                align-items: flex-start;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .hamburger.open span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .hamburger.open span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.open span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .page-hero {
+                padding: 130px 0 40px;
+            }
+            .filter-bar {
+                padding: 24px 0 30px;
+            }
+            .filter-bar .filter-group {
+                flex-direction: column;
+                width: 100%;
+            }
+            .filter-bar select {
+                width: 100%;
+                min-width: unset;
+            }
+            .property-grid {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+                margin: 0 auto;
+            }
+
+            .whatsapp-float {
+                width: 52px;
+                height: 52px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-float .tooltip {
+                display: none;
+            }
+        }
+
+        /* ── Reveal Animation ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── HEADER ─── -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="logo.png" alt="Luxura Estate" />
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="about.html">About</a></li>
+                <li><a href="properties.html" class="nav-cta">Properties</a></li>
+                <li><a href="index.html#features">Why Us</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ─── FLOATING WHATSAPP ─── -->
+    <a href="https://wa.me/23054227050?text=Hello%20Luxura%20Estate%2C%20I'm%20interested%20in%20a%20property"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+        <span class="tooltip">Chat with us</span>
+    </a>
+
+    <!-- ─── PAGE HERO ─── -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>Our <span>Properties</span></h1>
+            <p>Explore our curated collection of luxury homes for sale and rent across Mauritius.</p>
+        </div>
+    </section>
+
+    <!-- ─── FILTER BAR ─── -->
+    <section class="filter-bar">
+        <div class="container">
+            <div class="filter-group">
+                <label for="typeFilter"><i class="fas fa-tag" style="color:var(--gold);margin-right:6px;"></i> Type</label>
+                <select id="typeFilter">
+                    <option value="all">All Properties</option>
+                    <option value="sale">For Sale</option>
+                    <option value="rent">For Rent</option>
+                </select>
+
+                <label for="sortFilter" style="margin-left:8px;"><i class="fas fa-arrow-up-wide-short" style="color:var(--gold);margin-right:6px;"></i> Sort</label>
+                <select id="sortFilter">
+                    <option value="default">Default</option>
+                    <option value="price-low">Price: Low → High</option>
+                    <option value="price-high">Price: High → Low</option>
+                </select>
+
+                <button class="filter-btn" id="applyFilters"><i class="fas fa-sliders-h"></i> Apply</button>
+                <button class="filter-btn clear" id="clearFilters"><i class="fas fa-times"></i> Reset</button>
+            </div>
+
+            <div class="results-count" id="resultsCount">
+                Showing <span id="countDisplay">3</span> properties
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── PROPERTIES GRID ─── -->
+    <section class="properties-section">
+        <div class="container">
+            <div class="property-grid" id="propertyGrid">
+                <!-- Cards will be rendered by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── FOOTER ─── -->
+    <footer>
+        <div class="container">
+            <div class="brand">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="Luxura Estate" style="height:36px;" />
+                </a>
+            </div>
+            <div style="font-size:0.9rem;">
+                &copy; 2026 Luxura Estate. All rights reserved.
+            </div>
+        </div>
+        <div class="container">
+            <div class="bottom">
+                Crafted with <i class="fas fa-heart" style="color:var(--gold);"></i> in Mauritius
+            </div>
+        </div>
+    </footer>
+
+    <!-- ─── JAVASCRIPT ─── -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ── Hamburger ──
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+
+            hamburger.addEventListener('click', function() {
+                this.classList.toggle('open');
+                navLinks.classList.toggle('open');
+            });
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    hamburger.classList.remove('open');
+                    navLinks.classList.remove('open');
+                });
+            });
+
+            // ── Scroll reveal ──
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, {
+                root: null,
+                rootMargin: '0px 0px -60px 0px',
+                threshold: 0.1
+            });
+            revealElements.forEach(el => revealObserver.observe(el));
+
+        })();
+    </script>
+
+    <script>
+        // ── Property Data (links point to property1.html, property2.html, property3.html) ──
+        const properties = [{
+            id: 1,
+            title: 'Beachfront Villa',
+            address: 'Coastal Road, Grand Baie',
+            price: 4800000,
+            priceLabel: 'MUR',
+            type: 'sale',
+            beds: 5,
+            baths: 4,
+            area: '4,200 ft²',
+            img: 'images/house1.webp',
+            link: 'property1.html',
+            badge: 'For Sale',
+            badgeClass: 'sale'
+        }, {
+            id: 2,
+            title: 'Penthouse',
+            address: 'Le Caudan Waterfront, Port Louis',
+            price: 29500,
+            priceLabel: '/ month',
+            type: 'rent',
+            beds: 3,
+            baths: 3,
+            area: '2,800 ft²',
+            img: 'images/house2.webp',
+            link: 'property2.html',
+            badge: 'For Rent',
+            badgeClass: 'rent'
+        }, {
+            id: 3,
+            title: 'Country Estate',
+            address: 'Domaine de Bel Ombre, South Coast',
+            price: 7200000,
+            priceLabel: 'MUR',
+            type: 'sale',
+            beds: 6,
+            baths: 6,
+            area: '6,800 ft²',
+            img: 'images/house3.webp',
+            link: 'property3.html',
+            badge: 'For Sale',
+            badgeClass: 'sale'
+        }];
+
+        // ── DOM refs ──
+        const grid = document.getElementById('propertyGrid');
+        const typeFilter = document.getElementById('typeFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const applyBtn = document.getElementById('applyFilters');
+        const clearBtn = document.getElementById('clearFilters');
+        const countDisplay = document.getElementById('countDisplay');
+
+        // ── Render function (whole card is clickable) ──
+        function renderProperties(filtered) {
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-home"></i>
+                        <h3>No properties found</h3>
+                        <p>Try adjusting your filters to see more results.</p>
+                    </div>
+                `;
+                countDisplay.textContent = '0';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach((p, index) => {
+                const priceStr = p.type === 'rent' ?
+                    `Rs ${p.price.toLocaleString()} <span>${p.priceLabel}</span>` :
+                    `Rs ${p.price.toLocaleString()} <span>${p.priceLabel}</span>`;
+
+                html += `
+                    <a href="${p.link}" class="property-card-link" style="text-decoration: none; color: inherit; display: block;">
+                        <div class="property-card reveal" style="transition-delay: ${index * 0.08}s;">
+                            <div class="image-wrap">
+                                <img src="${p.img}" alt="${p.title}" loading="lazy" />
+                                <span class="badge ${p.badgeClass}"><i class="fas ${p.type === 'sale' ? 'fa-tag' : 'fa-key'}"></i> ${p.badge}</span>
+                                <button class="fav" aria-label="Save property"><i class="far fa-heart"></i></button>
+                            </div>
+                            <div class="body">
+                                <div class="price">${priceStr}</div>
+                                <div class="address"><i class="fas fa-map-pin"></i> ${p.address}</div>
+                                <div class="meta">
+                                    <span><i class="fas fa-bed"></i> ${p.beds} Beds</span>
+                                    <span><i class="fas fa-bath"></i> ${p.baths} Baths</span>
+                                    <span><i class="fas fa-vector-square"></i> ${p.area}</span>
+                                </div>
+                                <span class="card-link-hint">
+                                    View Details <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                `;
+            });
+
+            grid.innerHTML = html;
+            countDisplay.textContent = filtered.length;
+
+            // ── Re-run reveal observer for new elements ──
+            const newReveals = grid.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { root: null, rootMargin: '0px 0px -60px 0px', threshold: 0.1 });
+            newReveals.forEach(el => observer.observe(el));
+
+            // ── Favorite buttons (stop propagation to prevent navigation) ──
+            grid.querySelectorAll('.fav').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation(); // Prevents the card link from firing
+                    const icon = this.querySelector('i');
+                    icon.classList.toggle('far');
+                    icon.classList.toggle('fas');
+                    icon.classList.toggle('fa-heart');
+                    if (icon.classList.contains('fas')) {
+                        this.style.color = '#d44c4c';
+                    } else {
+                        this.style.color = '';
+                    }
+                });
+            });
+        }
+
+        // ── Filter & Sort logic ──
+        function getFilteredAndSorted() {
+            let result = [...properties];
+
+            // Type filter
+            const type = typeFilter.value;
+            if (type !== 'all') {
+                result = result.filter(p => p.type === type);
+            }
+
+            // Sort
+            const sort = sortFilter.value;
+            if (sort === 'price-low') {
+                result.sort((a, b) => a.price - b.price);
+            } else if (sort === 'price-high') {
+                result.sort((a, b) => b.price - a.price);
+            } else {
+                // Default: keep original order (by id)
+                result.sort((a, b) => a.id - b.id);
+            }
+
+            return result;
+        }
+
+        function applyFilters() {
+            const filtered = getFilteredAndSorted();
+            renderProperties(filtered);
+        }
+
+        function resetFilters() {
+            typeFilter.value = 'all';
+            sortFilter.value = 'default';
+            applyFilters();
+        }
+
+        // ── Event listeners ──
+        applyBtn.addEventListener('click', applyFilters);
+        clearBtn.addEventListener('click', resetFilters);
+
+        // ── Real-time filter on change ──
+        typeFilter.addEventListener('change', applyFilters);
+        sortFilter.addEventListener('change', applyFilters);
+
+        // ── Initial render ──
+        applyFilters();
+
+        // ── Smooth anchor scroll for nav links ──
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
